@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMSCE Portal</title>
+  <style>
+    :root {
+      --bg-base: #070713;
+      --bg-glow-top: rgba(67, 56, 202, 0.22);
+      --bg-glow-bottom: rgba(30, 27, 75, 0.25);
+      --card-bg: rgba(21, 22, 42, 0.78);
+      --inner-panel: rgba(12, 13, 27, 0.78);
+      --border-card: rgba(148, 163, 184, 0.14);
+      --border-inner: rgba(148, 163, 184, 0.12);
+      --pill-bg: rgba(79, 70, 229, 0.18);
+      --pill-border: rgba(129, 140, 248, 0.28);
+      --pill-text: #a5b4fc;
+      --accent: #6344ff;
+      --accent-hover: #5335eb;
+      --btn-ghost: rgba(39, 41, 68, 0.85);
+      --btn-ghost-hover: rgba(52, 55, 88, 0.95);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 0%, var(--bg-glow-top), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 85% 95%, var(--bg-glow-bottom), transparent 65%),
+        var(--bg-base);
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 36px 32px 32px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 18px;
+      border-radius: 12px;
+      background: rgba(79, 70, 229, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c7d2fe;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--pill-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 65%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 390px;
+      margin: 0 auto 22px;
+    }
+
+    .inner-box {
+      background: var(--inner-panel);
+      border: 1px solid var(--border-inner);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .inner-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Form styles inside inner recessed panel */
+    form {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    form.active {
+      display: flex;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(21, 22, 42, 0.85);
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input::placeholder {
+      color: #64748b;
+    }
+
+    .field input:focus {
+      border-color: rgba(129, 140, 248, 0.75);
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #fda4af;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    /* Action buttons matching reference card */
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(99, 68, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--btn-ghost);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    .btn-secondary:hover {
+      background: var(--btn-ghost-hover);
+    }
+
+    /* Bullet list inside Welcome inner panel */
+    .capability-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .capability-list li::before {
+      content: "• ";
+      color: #818cf8;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTHENTICATION CARD -->
+  <main class="portal-card" id="authCard">
+    <div class="icon-badge" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow-pill" id="authEyebrow">BMSCE Student Account</div>
+    <h1 class="hero-title" id="authHeading">BMSCE Portal Login</h1>
+    <p class="hero-desc" id="authSubtitle">
+      Authenticate with your registered credentials to access the campus portal.
+    </p>
+
+    <div class="inner-box">
+      <div class="inner-label" id="panelLabel">Account Credentials</div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="active">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="student@bmsce.ac.in" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm">
+        <div class="field">
+          <label for="signupUsername">Full Name / Username</label>
+          <input type="text" id="signupUsername" placeholder="Enter your username" required />
+        </div>
+        <div class="field">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" placeholder="student@bmsce.ac.in" required />
+        </div>
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" placeholder="Create a password" required />
+        </div>
+      </form>
+
+      <div id="statusBox" class="status"></div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="primaryActionBtn">Log In</button>
+      <button type="button" class="btn btn-secondary" id="switchModeBtn">Create Account</button>
+    </div>
+  </main>
+
+  <!-- POST-LOGIN WELCOME CARD -->
+  <section class="portal-card hidden" id="welcomeCard">
+    <div class="icon-badge" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow-pill">Verified BMSCE Session</div>
+    <h1 class="hero-title" id="welcomeTitle">Welcome to BMSCE</h1>
+    <p class="hero-desc" id="welcomeDesc">
+      Your student session is active and verified against the MongoDB Atlas database cluster.
+    </p>
+
+    <div class="inner-box">
+      <div class="inner-label">Session Details</div>
+      <ul class="capability-list">
+        <li id="detailUser">Signed in as: —</li>
+        <li id="detailEmail">Registered email: —</li>
+        <li>Institution: B.M.S. College of Engineering, Bengaluru</li>
+      </ul>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="continueBtn">Explore Portal</button>
+      <button type="button" class="btn btn-secondary" id="logoutBtn">Log Out</button>
+    </div>
+  </section>
+
+  <script>
+    const authCard = document.getElementById('authCard');
+    const welcomeCard = document.getElementById('welcomeCard');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const primaryActionBtn = document.getElementById('primaryActionBtn');
+    const switchModeBtn = document.getElementById('switchModeBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    let isSignup = false;
+
+    function showError(msg) {
+      if (!msg) {
+        statusBox.textContent = '';
+        statusBox.classList.remove('show');
+        return;
+      }
+      statusBox.textContent = msg;
+      statusBox.classList.add('show');
+    }
+
+    function updateMode() {
+      showError('');
+      loginForm.classList.toggle('active', !isSignup);
+      signupForm.classList.toggle('active', isSignup);
+
+      document.getElementById('authEyebrow').textContent = isSignup
+        ? 'New Student Registration'
+        : 'BMSCE Student Account';
+      document.getElementById('authHeading').textContent = isSignup
+        ? 'Create BMSCE Account'
+        : 'BMSCE Portal Login';
+      document.getElementById('authSubtitle').textContent = isSignup
+        ? 'Register your student profile to store your encrypted credentials in MongoDB Atlas.'
+        : 'Authenticate with your registered credentials stored in MongoDB Atlas to access the campus portal.';
+      document.getElementById('panelLabel').textContent = isSignup
+        ? 'Registration Details'
+        : 'Account Credentials';
+
+      primaryActionBtn.textContent = isSignup ? 'Sign Up' : 'Log In';
+      switchModeBtn.textContent = isSignup ? 'Back to Login' : 'Create Account';
+    }
+
+    switchModeBtn.addEventListener('click', () => {
+      isSignup = !isSignup;
+      updateMode();
+    });
+
+    function showWelcome(user) {
+      document.getElementById('welcomeTitle').textContent = `Welcome to BMSCE, ${user.username}`;
+      document.getElementById('detailUser').textContent = `Signed in as: ${user.username}`;
+      document.getElementById('detailEmail').textContent = `Registered email: ${user.email}`;
+      authCard.classList.add('hidden');
+      welcomeCard.classList.remove('hidden');
+    }
+
+    primaryActionBtn.addEventListener('click', () => {
+      if (isSignup) {
+        signupForm.requestSubmit();
+      } else {
+        loginForm.requestSubmit();
+      }
+    });
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showError('');
+
+      try {
+        const res = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('signupUsername').value,
+            email: document.getElementById('signupEmail').value,
+            password: document.getElementById('signupPassword').value
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showError(data.error || 'Registration failed.');
+          return;
+        }
+        showWelcome(data.user);
+      } catch {
+        showError('Unable to connect to the server.');
+      }
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showError('');
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('loginEmail').value,
+            password: document.getElementById('loginPassword').value
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showError(data.error || 'Invalid email or password.');
+          return;
+        }
+        showWelcome(data.user);
+      } catch {
+        showError('Unable to connect to the server.');
+      }
+    });
+
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      document.getElementById('welcomeDesc').textContent =
+        'You are connected to the BMSCE Portal. All academic modules and student resources are ready.';
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      welcomeCard.classList.add('hidden');
+      authCard.classList.remove('hidden');
+      loginForm.reset();
+      signupForm.reset();
+      isSignup = false;
+      updateMode();
+    });
+  </script>
+</body>
+</html>
